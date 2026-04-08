@@ -169,24 +169,22 @@ export default function HomePage() {
               </div>
             </ScrollReveal>
           </div>
-        </div>
-      </section>
 
-      {/* TRUST BADGES */}
-      <section className="py-8 md:py-10 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 md:gap-8">
-            {trustBadges.map((badge, i) => (
-              <ScrollReveal key={badge.title} delay={i * 0.06}>
-                <div className="flex flex-col items-center text-center group">
-                  <div className={`w-12 h-12 md:w-14 md:h-14 ${badge.color} rounded-xl flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform duration-300`}>
-                    <badge.icon className="w-5 h-5 md:w-6 md:h-6" />
+          {/* TRUST BADGES — inside hero, visible immediately */}
+          <div className="pb-8 md:pb-12">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+              {trustBadges.map((badge, i) => (
+                <ScrollReveal key={badge.title} delay={i * 0.06}>
+                  <div className="flex flex-col items-center text-center group">
+                    <div className="w-11 h-11 md:w-12 md:h-12 rounded-xl bg-white/[0.08] border border-white/[0.1] flex items-center justify-center mb-2 group-hover:bg-white/[0.14] transition-all duration-300">
+                      <badge.icon className="w-5 h-5 text-accent-light" />
+                    </div>
+                    <h4 className="text-xs font-bold text-white leading-snug">{badge.title}</h4>
+                    <p className="text-white/40 text-[11px] mt-0.5 leading-relaxed hidden sm:block">{badge.desc}</p>
                   </div>
-                  <h4 className="text-xs md:text-sm font-bold text-gray-900 leading-snug">{badge.title}</h4>
-                  <p className="text-gray-400 text-[11px] md:text-xs mt-1 leading-relaxed hidden sm:block">{badge.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
+                </ScrollReveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>

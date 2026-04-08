@@ -6,6 +6,8 @@ const quickLinks = [
   { href: "/", label: "Home" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/about", label: "About Us" },
+  { href: "/service-areas", label: "Service Areas" },
+  { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
   { href: "/get-offer", label: "Get Cash Offer" },
@@ -23,9 +25,16 @@ const situations = [
 ];
 
 const serviceAreas = [
-  "Philadelphia", "Pittsburgh", "Allentown", "Erie",
-  "Reading", "Scranton", "Bethlehem", "Lancaster",
-  "Harrisburg", "York",
+  { name: "Harrisburg", slug: "harrisburg" },
+  { name: "York", slug: "york" },
+  { name: "Lancaster", slug: "lancaster" },
+  { name: "Reading", slug: "reading" },
+  { name: "Lebanon", slug: "lebanon" },
+  { name: "Mechanicsburg", slug: "mechanicsburg" },
+  { name: "Camp Hill", slug: "camp-hill" },
+  { name: "Carlisle", slug: "carlisle" },
+  { name: "Hershey", slug: "hershey" },
+  { name: "Gettysburg", slug: "gettysburg" },
 ];
 
 export default function Footer() {
@@ -132,8 +141,8 @@ export default function Footer() {
               <h4 className="font-heading text-base font-bold text-white mb-4">Service Areas</h4>
               <div className="grid grid-cols-2 gap-x-3 gap-y-2.5">
                 {serviceAreas.map((area) => (
-                  <Link key={area} href="/service-areas" className="text-gray-400 hover:text-accent-light transition-colors duration-300 text-sm">
-                    {area}, PA
+                  <Link key={area.slug} href={`/service-areas/${area.slug}`} className="text-gray-400 hover:text-accent-light transition-colors duration-300 text-sm">
+                    {area.name}, PA
                   </Link>
                 ))}
               </div>

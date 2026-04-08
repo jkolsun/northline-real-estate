@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ChatWidget from "@/components/ChatWidget";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.northline-realestate.com"),
   title: {
     default: "Northline Real Estate | We Buy Houses in PA | Cash Offers",
     template: "%s | Northline Real Estate",
@@ -28,6 +29,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Northline Real Estate",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Northline Real Estate | We Buy Houses in PA",
+    description:
+      "Get a fast, fair cash offer for your Pennsylvania home. No fees, no commissions, no repairs needed.",
+  },
+  alternates: {
+    canonical: "/",
   },
   robots: { index: true, follow: true },
 };
@@ -59,10 +69,17 @@ export default function RootLayout({
                 addressLocality: "Harrisburg",
                 addressRegion: "PA",
               },
-              areaServed: ["Dauphin County", "Cumberland County", "Northumberland County", "Berks County", "Schuylkill County"],
-              url: "https://www.northlin-realestate.com",
+              areaServed: ["Dauphin County", "Cumberland County", "Northumberland County", "Berks County", "Schuylkill County", "York County", "Lancaster County", "Lebanon County", "Adams County", "Franklin County"],
+              url: "https://www.northline-realestate.com",
               description: "NorthLine Properties buys houses in any condition across Central Pennsylvania. No repairs, no fees, just results.",
               openingHours: "Mo-Su 00:00-23:59",
+              aggregateRating: {
+                "@type": "AggregateRating",
+                ratingValue: "5.0",
+                reviewCount: "30",
+                bestRating: "5",
+                worstRating: "1",
+              },
             }),
           }}
         />

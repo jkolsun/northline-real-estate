@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Users, CheckCircle } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -18,6 +19,7 @@ const stats = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "About Us", href: "/about" }]} />
       {/* Hero */}
       <section className="pt-[80px] relative overflow-hidden">
         <div className="relative bg-gradient-to-br from-primary-dark via-primary to-primary-dark py-12 md:py-16">
@@ -91,12 +93,12 @@ export default function AboutPage() {
                 <div className="relative w-44 h-44 mx-auto rounded-2xl overflow-hidden shadow-xl mb-4 ring-4 ring-accent/20">
                   <Image
                     src="/headshot-1.jpeg"
-                    alt="Nathan McKnight — Co-Founder of NorthLine Properties"
+                    alt="Matt Stitzel — Co-Founder of NorthLine Properties"
                     fill
                     className="object-cover"
                   />
                 </div>
-                <h3 className="font-heading text-lg font-bold text-fg">Nathan McKnight</h3>
+                <h3 className="font-heading text-lg font-bold text-fg">Matt Stitzel</h3>
                 <p className="text-accent text-sm font-semibold">Co-Founder & Real Estate Specialist</p>
               </div>
             </ScrollReveal>
@@ -105,12 +107,12 @@ export default function AboutPage() {
                 <div className="relative w-44 h-44 mx-auto rounded-2xl overflow-hidden shadow-xl mb-4 ring-4 ring-accent/20">
                   <Image
                     src="/headshot-2.jpeg"
-                    alt="Matt Stitzel — Co-Founder of NorthLine Properties"
+                    alt="Nathan McKnight — Co-Founder of NorthLine Properties"
                     fill
                     className="object-cover"
                   />
                 </div>
-                <h3 className="font-heading text-lg font-bold text-fg">Matt Stitzel</h3>
+                <h3 className="font-heading text-lg font-bold text-fg">Nathan McKnight</h3>
                 <p className="text-accent text-sm font-semibold">Co-Founder & Real Estate Specialist</p>
               </div>
             </ScrollReveal>

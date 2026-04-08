@@ -3,6 +3,7 @@ import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionHeader from "@/components/ui/SectionHeader";
 import LeadForm from "@/components/LeadForm";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -19,6 +20,7 @@ const contactInfo = [
 export default function ContactPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Contact Us", href: "/contact" }]} />
       {/* Hero */}
       <section className="pt-[80px] pb-0 bg-gradient-to-br from-primary-dark via-primary to-primary-light relative overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />

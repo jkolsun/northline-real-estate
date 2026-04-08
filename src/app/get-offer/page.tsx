@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Shield, Clock, DollarSign, CheckCircle, Star } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import LeadForm from "@/components/LeadForm";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Get Your Cash Offer",
@@ -18,6 +19,7 @@ const benefits = [
 export default function GetOfferPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Get Your Cash Offer", href: "/get-offer" }]} />
       {/* Hero + Form */}
       <section className="pt-[80px] relative bg-gradient-to-br from-primary-dark via-primary to-primary-light overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />

@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import FAQAccordion from "@/components/FAQAccordion";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -42,6 +43,7 @@ const situationFaqs = [
 export default function FAQPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "FAQ", href: "/faq" }]} />
       {/* Hero */}
       <section className="pt-[80px] pb-0 bg-gradient-to-br from-primary-dark via-primary to-primary-light relative overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />

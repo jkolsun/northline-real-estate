@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionHeader from "@/components/ui/SectionHeader";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Service Areas",
@@ -34,6 +36,7 @@ const regions = [
 export default function ServiceAreasPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "Service Areas", href: "/service-areas" }]} />
       {/* Hero */}
       <section className="pt-[80px] pb-0 bg-gradient-to-br from-primary-dark via-primary to-primary-light relative overflow-hidden">
         <div className="absolute inset-0 dot-pattern opacity-10 pointer-events-none" />
@@ -75,12 +78,21 @@ export default function ServiceAreasPage() {
                     <h3 className="font-heading text-xl md:text-2xl font-bold text-fg">{region.name}</h3>
                   </div>
                   <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-                    {region.cities.map((city) => (
-                      <div key={city} className="flex items-center gap-2.5 text-sm text-fg-muted group">
-                        <div className="w-1.5 h-1.5 bg-accent rounded-full shrink-0 group-hover:scale-150 transition-transform duration-300" />
-                        <span className="group-hover:text-fg transition-colors duration-300">{city}</span>
-                      </div>
-                    ))}
+                    {region.cities.map((city) => {
+                      const slug = city.toLowerCase().replace(/\s+/g, "-");
+                      const hasCityPage = ["harrisburg","york","lancaster","reading","lebanon","mechanicsburg","camp-hill","carlisle","hershey","gettysburg","chambersburg","hanover"].includes(slug);
+                      return hasCityPage ? (
+                        <Link key={city} href={`/service-areas/${slug}`} className="flex items-center gap-2.5 text-sm text-fg-muted group">
+                          <div className="w-1.5 h-1.5 bg-accent rounded-full shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                          <span className="group-hover:text-primary font-medium transition-colors duration-300">{city}</span>
+                        </Link>
+                      ) : (
+                        <div key={city} className="flex items-center gap-2.5 text-sm text-fg-muted group">
+                          <div className="w-1.5 h-1.5 bg-accent rounded-full shrink-0 group-hover:scale-150 transition-transform duration-300" />
+                          <span className="group-hover:text-fg transition-colors duration-300">{city}</span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </ScrollReveal>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Phone, FileText, Handshake, Home, Search, CalendarCheck, CheckCircle, ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import SectionHeader from "@/components/ui/SectionHeader";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "How It Works",
@@ -81,6 +82,7 @@ const detailedSteps = [
 export default function HowItWorksPage() {
   return (
     <>
+      <BreadcrumbSchema items={[{ name: "How It Works", href: "/how-it-works" }]} />
       {/* Hero */}
       <section className="pt-[80px] relative overflow-hidden">
         <div className="relative bg-gradient-to-br from-primary-dark via-primary to-primary-dark py-14 md:py-20">
